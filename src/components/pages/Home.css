@@ -1,29 +1,31 @@
 /* ==========================================================================
-   Maa Satti Jewels - Haute Joaillerie Luxury Styling
-   Inspired by Cartier, Tiffany & Co., Tanishq & Royal Jaipur Heritage
+   Maa Satti Jewels - Ultra-Luxury Crimson, Gold & White UI + Smooth 3D Motion
    ========================================================================== */
 
 :root {
-  --msj-gold: #b89b69;
-  --msj-gold-light: #d6c09b;
-  --msj-gold-dark: #8e7243;
-  --msj-champagne: #f4ede2;
-  --msj-noir: #201b15;
-  --msj-charcoal: #383025;
-  --msj-cream: #faf8f5;
-  --msj-pearl: #f1ede6;
-  --msj-border: #e8dfd2;
+  --msj-crimson: #8a152d;
+  --msj-crimson-dark: #660d20;
+  --msj-crimson-deep: #3d0713;
+  --msj-crimson-soft: #fdf2f4;
+  --msj-gold: #c99a2e;
+  --msj-gold-bright: #e0ae0a;
+  --msj-gold-light: #f3dc98;
+  --msj-gold-dark: #9c741b;
+  --msj-blush: #fcf6f7;
+  --msj-ivory: #faf6f1;
+  --msj-ink: #221a1c;
+  --msj-muted: #5f5356;
+  --msj-border: #ece1e3;
+  --msj-white: #ffffff;
 }
 
-/* Base Home wrapper */
-.msj-luxury-home {
-  background-color: var(--msj-cream);
-  color: var(--msj-noir);
+.msj-joy-home {
+  background-color: var(--msj-white);
+  color: var(--msj-ink);
   overflow-x: hidden;
   font-family: var(--font-body, "DM Sans", sans-serif);
 }
 
-/* Serif Typography */
 .font-serif {
   font-family: var(--font-serif, "Cormorant Garamond", Georgia, serif);
 }
@@ -32,56 +34,184 @@
   font-family: var(--font-display, "Cinzel", Georgia, serif);
 }
 
-/* Gold Gradient Shimmer */
-.gold-gradient-text {
-  background: linear-gradient(135deg, #a6844d 0%, #d8be8f 50%, #8e7243 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+/* ==========================================================================
+   LUXURY 3D MOTION, SHIMMER & AMBIENT KEYFRAMES
+   ========================================================================== */
+
+@keyframes msj-kenburns {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.075) translate3d(-1%, -0.8%, 0);
+  }
 }
 
-.gold-gradient-bg {
-  background: linear-gradient(135deg, #c7ad7f 0%, #b89b69 50%, #997c49 100%);
+@keyframes msj-fade-rise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
 }
 
-.gold-border-glow:hover {
-  border-color: #b89b69;
-  box-shadow: 0 10px 30px -10px rgba(184, 155, 105, 0.25);
+@keyframes msj-float-3d {
+  0%, 100% {
+    transform: perspective(1000px) translateY(0px) rotateX(0deg) rotateY(0deg);
+  }
+  50% {
+    transform: perspective(1000px) translateY(-8px) rotateX(1.5deg) rotateY(-1.5deg);
+  }
+}
+
+@keyframes msj-gold-shimmer {
+  0% {
+    transform: translateX(-140%) skewX(-22deg);
+  }
+  100% {
+    transform: translateX(240%) skewX(-22deg);
+  }
+}
+
+@keyframes msj-pulse-aura {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(224, 174, 10, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 0 12px rgba(224, 174, 10, 0);
+  }
+}
+
+/* Gold Shimmer Button Sweep */
+.msj-shimmer-btn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.msj-shimmer-btn::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 245, 200, 0.42),
+    transparent
+  );
+  transform: translateX(-140%) skewX(-22deg);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.msj-shimmer-btn:hover::after {
+  animation: msj-gold-shimmer 0.85s ease forwards;
+}
+
+/* 3D Perspective Stage */
+.msj-3d-stage {
+  perspective: 1200px;
+  transform-style: preserve-3d;
+}
+
+.msj-3d-float {
+  animation: msj-float-3d 6s ease-in-out infinite;
+  will-change: transform;
+}
+
+.msj-3d-card {
+  transform-style: preserve-3d;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease;
+  will-change: transform;
+}
+
+.msj-3d-card:hover {
+  transform: perspective(1000px) rotateX(3deg) rotateY(-3deg) translateY(-8px);
+  box-shadow: 0 26px 48px -18px rgba(74, 9, 23, 0.24),
+    0 8px 18px -10px rgba(201, 154, 46, 0.22);
+}
+
+/* Ornamental Section Divider */
+.msj-ornament-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.msj-ornament-divider::before,
+.msj-ornament-divider::after {
+  content: "";
+  width: 68px;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, var(--msj-gold), transparent);
+}
+
+.msj-ornament-diamond {
+  width: 8px;
+  height: 8px;
+  background: linear-gradient(135deg, var(--msj-crimson), var(--msj-gold));
+  transform: rotate(45deg);
+  display: inline-block;
+  box-shadow: 0 0 0 3px var(--msj-gold-light);
 }
 
 /* Hero Carousel */
 .msj-hero-carousel .slick-dots {
-  bottom: 30px !important;
+  bottom: 26px !important;
 }
 
 .msj-hero-carousel .slick-dots li button {
-  background: #ffffff !important;
-  opacity: 0.5;
-  height: 3px !important;
-  width: 28px !important;
-  border-radius: 1px !important;
-  transition: all 0.3s ease !important;
+  background: rgba(255, 255, 255, 0.55) !important;
+  height: 5px !important;
+  width: 20px !important;
+  border-radius: 999px !important;
+  transition: all 0.35s ease !important;
 }
 
 .msj-hero-carousel .slick-dots li.slick-active button {
-  background: #d8c39b !important;
-  opacity: 1 !important;
-  width: 52px !important;
+  background: var(--msj-gold-bright) !important;
+  width: 48px !important;
+  box-shadow: 0 0 12px rgba(224, 174, 10, 0.65);
 }
 
-/* Hero Slide */
+/* Hero Slide with Ken Burns 3D Background Motion */
 .msj-hero-slide {
   position: relative;
-  min-height: 85vh;
+  min-height: 580px;
+  height: clamp(520px, 78vh, 690px);
   display: flex !important;
   align-items: center;
+  overflow: hidden;
+  background-color: #2f050e;
+}
+
+.msj-hero-bg {
+  position: absolute;
+  inset: 0;
   background-size: cover;
   background-position: center;
-  overflow: hidden;
+  animation: msj-kenburns 14s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.msj-hero-content {
+  animation: msj-fade-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @media (max-width: 768px) {
   .msj-hero-slide {
-    min-height: 75vh;
+    min-height: 520px;
+    height: auto;
   }
 }
 
@@ -89,66 +219,137 @@
   position: absolute;
   inset: 0;
   background: linear-gradient(
-    90deg,
-    rgba(22, 18, 14, 0.88) 0%,
-    rgba(26, 21, 16, 0.65) 50%,
-    rgba(26, 21, 16, 0.3) 100%
-  );
+      95deg,
+      rgba(52, 6, 16, 0.92) 0%,
+      rgba(96, 12, 30, 0.72) 45%,
+      rgba(20, 4, 8, 0.22) 100%
+    ),
+    radial-gradient(
+      circle at 18% 55%,
+      rgba(224, 174, 10, 0.14) 0%,
+      transparent 48%
+    );
 }
 
 @media (max-width: 768px) {
   .msj-hero-overlay {
     background: linear-gradient(
       180deg,
-      rgba(22, 18, 14, 0.5) 0%,
-      rgba(22, 18, 14, 0.92) 100%
+      rgba(52, 6, 16, 0.45) 0%,
+      rgba(52, 6, 16, 0.94) 100%
     );
   }
 }
 
-/* Category Cards */
-.msj-category-card {
-  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
+/* Lighter editorial scrim for MSJ campaign hero so all 3 models & jewellery shine clearly */
+.msj-hero-overlay--campaign {
+  background: linear-gradient(
+    95deg,
+    rgba(46, 7, 16, 0.86) 0%,
+    rgba(46, 7, 16, 0.52) 30%,
+    rgba(46, 7, 16, 0.08) 54%,
+    rgba(46, 7, 16, 0) 76%
+  );
 }
 
-.msj-category-card:hover {
-  transform: translateY(-6px);
+@media (max-width: 768px) {
+  .msj-hero-overlay--campaign {
+    background: linear-gradient(
+      180deg,
+      rgba(46, 7, 16, 0.08) 0%,
+      rgba(46, 7, 16, 0.35) 45%,
+      rgba(46, 7, 16, 0.9) 100%
+    );
+  }
 }
 
-.msj-category-card .category-img {
-  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+/* Hero Nav Arrows */
+.msj-hero-arrow {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(10px);
+  color: #f3dc98;
+  border: 1px solid rgba(243, 220, 152, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.msj-category-card:hover .category-img {
-  transform: scale(1.08);
+.msj-hero-arrow:hover {
+  background: var(--msj-crimson);
+  color: #ffffff;
+  border-color: var(--msj-gold-bright);
+  transform: scale(1.1);
 }
 
-/* Product Cards */
+/* Circular Category Cards with 3D Pop */
+.msj-cat-circle-card {
+  transform-style: preserve-3d;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.msj-cat-circle-card:hover {
+  transform: perspective(900px) translateY(-9px) rotateX(6deg);
+}
+
+.msj-cat-ring {
+  padding: 6px;
+  border-radius: 9999px;
+  border: 2px solid #ead8db;
+  background: linear-gradient(145deg, #ffffff 0%, #f9edf0 100%);
+  box-shadow: 0 10px 26px -14px rgba(74, 9, 23, 0.2);
+  transition: border-color 0.35s ease, box-shadow 0.4s ease, transform 0.4s ease;
+}
+
+.msj-cat-circle-card:hover .msj-cat-ring {
+  border-color: var(--msj-gold);
+  box-shadow: 0 20px 38px -12px rgba(138, 21, 45, 0.32),
+    0 0 0 4px rgba(224, 174, 10, 0.14);
+}
+
+.msj-cat-circle-card .category-img {
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.msj-cat-circle-card:hover .category-img {
+  transform: scale(1.12);
+}
+
+/* Product Cards with 3D Tilt Elevation */
 .msj-product-card {
   position: relative;
   background: #ffffff;
   border: 1px solid var(--msj-border);
-  transition: all 0.35s ease;
+  border-radius: 16px;
+  transform-style: preserve-3d;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease;
 }
 
 .msj-product-card:hover {
-  border-color: #c9b48f;
-  transform: translateY(-4px);
-  box-shadow: 0 16px 36px -12px rgba(45, 36, 24, 0.12);
+  border-color: #d6a4af;
+  transform: perspective(1000px) rotateX(2.2deg) rotateY(-2.2deg) translateY(-8px);
+  box-shadow: 0 26px 46px -18px rgba(74, 9, 23, 0.22),
+    0 6px 14px -8px rgba(201, 154, 46, 0.18);
 }
 
 .msj-product-card .product-img {
-  transition: transform 0.6s ease;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .msj-product-card:hover .product-img {
-  transform: scale(1.05);
+  transform: scale(1.08);
 }
 
 .msj-product-card .product-overlay-action {
   opacity: 0;
-  transform: translateY(8px);
-  transition: all 0.3s ease;
+  transform: translateY(12px);
+  transition: all 0.32s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .msj-product-card:hover .product-overlay-action {
@@ -156,108 +357,103 @@
   transform: translateY(0);
 }
 
-/* Hotspot pulse for Lookbook */
+/* Crimson Royal Banner */
+.msj-crimson-banner {
+  background: linear-gradient(135deg, #6e0e23 0%, #4e0918 55%, #340510 100%);
+  position: relative;
+}
+
+.msj-crimson-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(
+      circle at 14% 20%,
+      rgba(224, 174, 10, 0.2) 0%,
+      transparent 42%
+    ),
+    radial-gradient(
+      circle at 86% 80%,
+      rgba(224, 174, 10, 0.15) 0%,
+      transparent 42%
+    );
+  pointer-events: none;
+}
+
+/* Hotspot pulse */
 .hotspot-pin {
   position: absolute;
-  width: 24px;
-  height: 24px;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.95);
-  border: 2px solid #b89b69;
+  background: rgba(255, 255, 255, 0.96);
+  color: var(--msj-crimson);
+  border: 2px solid var(--msj-crimson);
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
   transition: all 0.3s ease;
   z-index: 20;
-}
-
-.hotspot-pin::after {
-  content: "";
-  position: absolute;
-  inset: -6px;
-  border-radius: 50%;
-  border: 2px solid rgba(184, 155, 105, 0.6);
-  animation: hotspot-ripple 2s infinite ease-out;
-}
-
-@keyframes hotspot-ripple {
-  0% {
-    transform: scale(0.8);
-    opacity: 1;
-  }
-  100% {
-    transform: scale(1.8);
-    opacity: 0;
-  }
+  animation: msj-pulse-aura 2.4s infinite;
 }
 
 .hotspot-pin:hover {
   transform: scale(1.2);
-  background: #b89b69;
+  background: var(--msj-crimson);
   color: #ffffff;
+  border-color: var(--msj-gold-bright);
 }
 
-/* Ant Design Custom Overrides for Luxury Theme */
-.msj-luxury-tabs .ant-tabs-nav {
-  margin-bottom: 32px !important;
+/* Ant Design Overrides */
+.msj-joy-tabs .ant-tabs-nav {
+  margin-bottom: 34px !important;
 }
 
-.msj-luxury-tabs .ant-tabs-nav::before {
-  border-bottom: 1px solid var(--msj-border) !important;
+.msj-joy-tabs .ant-tabs-nav::before {
+  border-bottom: 1px solid #eadde0 !important;
 }
 
-.msj-luxury-tabs .ant-tabs-tab {
-  font-size: 14px !important;
-  letter-spacing: 0.12em !important;
+.msj-joy-tabs .ant-tabs-tab {
+  font-size: 13px !important;
+  letter-spacing: 0.1em !important;
   text-transform: uppercase !important;
   font-weight: 600 !important;
-  padding: 12px 18px !important;
-  color: #685e50 !important;
-  transition: color 0.3s ease !important;
+  padding: 12px 20px !important;
+  color: #5a4c4f !important;
+  transition: color 0.25s ease !important;
 }
 
-.msj-luxury-tabs .ant-tabs-tab-active .ant-tabs-tab-btn {
-  color: #9c7f4e !important;
+.msj-joy-tabs .ant-tabs-tab-active .ant-tabs-tab-btn {
+  color: var(--msj-crimson) !important;
 }
 
-.msj-luxury-tabs .ant-tabs-ink-bar {
-  background: #b89b69 !important;
-  height: 2px !important;
+.msj-joy-tabs .ant-tabs-ink-bar {
+  background: linear-gradient(90deg, var(--msj-crimson), var(--msj-gold)) !important;
+  height: 3px !important;
+  border-radius: 3px 3px 0 0 !important;
 }
 
-/* Ant Collapse overrides */
-.msj-luxury-collapse .ant-collapse-item {
+.msj-joy-collapse .ant-collapse-item {
   border-bottom: 1px solid var(--msj-border) !important;
-  border-radius: 0 !important;
+  background: #ffffff !important;
 }
 
-.msj-luxury-collapse .ant-collapse-header {
-  padding: 20px 0 !important;
-  font-size: 17px !important;
-  font-weight: 500 !important;
-  color: #2b251d !important;
+.msj-joy-collapse .ant-collapse-header {
+  padding: 18px 20px !important;
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  color: var(--msj-ink) !important;
 }
 
-.msj-luxury-collapse .ant-collapse-content-box {
-  padding: 0 0 20px 0 !important;
-  color: #6a6154 !important;
-  line-height: 1.8 !important;
+.msj-joy-collapse .ant-collapse-item-active .ant-collapse-header {
+  color: var(--msj-crimson) !important;
 }
 
-/* Glassmorphism Luxury Panel */
-.glass-luxury-panel {
-  background: rgba(255, 255, 255, 0.88);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(226, 215, 197, 0.7);
-}
-
-.glass-dark-panel {
-  background: rgba(32, 27, 21, 0.85);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(184, 155, 105, 0.25);
+.msj-joy-collapse .ant-collapse-content-box {
+  padding: 0 20px 20px 20px !important;
+  color: var(--msj-muted) !important;
+  line-height: 1.75 !important;
 }
 
 /* Smooth Scrollbar */
@@ -267,14 +463,14 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #faf8f5;
+  background: #fdf6f7;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #d4c4aa;
+  background: #d7b2ba;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #b89b69;
+  background: var(--msj-crimson);
 }

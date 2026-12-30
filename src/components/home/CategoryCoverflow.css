@@ -1,0 +1,348 @@
+/* ==========================================================================
+   Maa Satti Jewels — 3D Coverflow "Shop by Categories" Luxury Slider
+   Crisp white gallery stage with grounded shadows & mirror floor reflections
+   ========================================================================== */
+
+.msj-cf-section {
+  position: relative;
+  background: linear-gradient(180deg, #ffffff 0%, #fcfafb 72%, #ffffff 100%);
+  color: #221619;
+  overflow: hidden;
+  padding: clamp(88px, 10vw, 132px) 0 clamp(60px, 7vw, 88px);
+  user-select: none;
+}
+
+.msj-cf-header {
+  text-align: center;
+  margin-bottom: clamp(36px, 4.5vw, 56px);
+  padding: 0 16px;
+}
+
+.msj-cf-title {
+  margin: 0;
+  font-family: var(--font-body, "DM Sans", sans-serif);
+  font-size: clamp(1.2rem, 2.1vw, 1.65rem);
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #221619;
+}
+
+.msj-cf-header::after {
+  content: "";
+  display: block;
+  width: 68px;
+  height: 2px;
+  margin: 14px auto 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #8a152d, #c99a2e, #8a152d);
+}
+
+/* Stage wrapper with left/right arrows */
+.msj-cf-viewport {
+  position: relative;
+  width: 100%;
+  max-width: 1480px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* 3D Perspective Track */
+.msj-cf-track {
+  position: relative;
+  height: clamp(275px, 32vw, 405px);
+  perspective: 1400px;
+  transform-style: preserve-3d;
+  touch-action: pan-y;
+}
+
+/* Individual Coverflow Slide Slot */
+.msj-cf-slot {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: clamp(250px, 28vw, 410px);
+  margin-left: calc(clamp(250px, 28vw, 410px) / -2);
+  transform-style: preserve-3d;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.55s ease;
+  will-change: transform, opacity;
+  cursor: pointer;
+}
+
+/* Card Positions */
+.msj-cf-slot--center {
+  transform: translate3d(0, 0, 0) scale(1);
+  opacity: 1;
+  filter: brightness(1);
+  z-index: 30;
+}
+
+.msj-cf-slot--left-1 {
+  transform: translate3d(-76%, 4%, -100px) rotateY(9deg) scale(0.84);
+  opacity: 0.9;
+  filter: brightness(0.92);
+  z-index: 20;
+}
+
+.msj-cf-slot--right-1 {
+  transform: translate3d(76%, 4%, -100px) rotateY(-9deg) scale(0.84);
+  opacity: 0.9;
+  filter: brightness(0.92);
+  z-index: 20;
+}
+
+.msj-cf-slot--left-2 {
+  transform: translate3d(-138%, 8%, -210px) rotateY(15deg) scale(0.7);
+  opacity: 0.65;
+  filter: brightness(0.85);
+  z-index: 10;
+}
+
+.msj-cf-slot--right-2 {
+  transform: translate3d(138%, 8%, -210px) rotateY(-15deg) scale(0.7);
+  opacity: 0.65;
+  filter: brightness(0.85);
+  z-index: 10;
+}
+
+.msj-cf-slot--hidden-left {
+  transform: translate3d(-185%, 10%, -320px) rotateY(18deg) scale(0.56);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.msj-cf-slot--hidden-right {
+  transform: translate3d(185%, 10%, -320px) rotateY(-18deg) scale(0.56);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Main Landscape Card with Crisp Grounded Shadow */
+.msj-cf-card {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #ede4dc;
+  border: 1px solid rgba(34, 22, 25, 0.08);
+  box-shadow: 0 20px 38px -18px rgba(34, 18, 22, 0.28),
+    0 6px 14px -8px rgba(34, 18, 22, 0.14);
+  text-decoration: none;
+}
+
+.msj-cf-slot--center .msj-cf-card {
+  border-color: rgba(201, 154, 46, 0.45);
+  box-shadow: 0 30px 56px -18px rgba(58, 12, 24, 0.34),
+    0 12px 24px -10px rgba(34, 18, 22, 0.2),
+    0 0 0 1px rgba(201, 154, 46, 0.22);
+}
+
+.msj-cf-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.msj-cf-slot--center:hover .msj-cf-img {
+  transform: scale(1.06);
+}
+
+/* Subtle Top Scrim for Crisp White Label */
+.msj-cf-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(24, 14, 16, 0.56) 0%,
+    rgba(24, 14, 16, 0.14) 36%,
+    rgba(0, 0, 0, 0.04) 100%
+  );
+  pointer-events: none;
+}
+
+/* Uppercase Label Positioned Near Top Center */
+.msj-cf-label {
+  position: absolute;
+  top: clamp(12px, 1.8vw, 20px);
+  left: 14px;
+  right: 14px;
+  text-align: center;
+  font-family: var(--font-body, "DM Sans", sans-serif);
+  font-size: clamp(0.82rem, 1.25vw, 1.15rem);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #ffffff;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.52);
+  pointer-events: none;
+}
+
+/* Grounded Contact Shadow + Mirror Reflection on White Floor */
+.msj-cf-reflection {
+  position: relative;
+  width: 100%;
+  height: clamp(70px, 8.2vw, 114px);
+  margin-top: 8px;
+  border-radius: 12px 12px 0 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.msj-cf-reflection::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 8%;
+  right: 8%;
+  height: 18px;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(34, 18, 22, 0.24) 0%,
+    transparent 74%
+  );
+  z-index: 2;
+}
+
+.msj-cf-reflection-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  height: auto;
+  object-fit: cover;
+  transform: scaleY(-1);
+  opacity: 0.34;
+  filter: blur(0.45px);
+}
+
+.msj-cf-reflection::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.2) 0%,
+    rgba(255, 255, 255, 0.78) 54%,
+    #ffffff 96%
+  );
+}
+
+/* Edge Circular Nav Arrows for White Stage */
+.msj-cf-arrow {
+  position: absolute;
+  top: 34%;
+  transform: translateY(-50%);
+  z-index: 40;
+  width: 46px;
+  height: 46px;
+  border-radius: 9999px;
+  border: 1px solid rgba(138, 21, 45, 0.18);
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+  color: #221619;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 10px 26px -8px rgba(34, 18, 22, 0.24);
+  transition: all 0.25s ease;
+}
+
+.msj-cf-arrow:hover {
+  background: #8a152d;
+  border-color: #8a152d;
+  color: #ffffff;
+  transform: translateY(-50%) scale(1.08);
+  box-shadow: 0 14px 28px -8px rgba(138, 21, 45, 0.42);
+}
+
+.msj-cf-arrow--prev {
+  left: clamp(12px, 3vw, 44px);
+}
+
+.msj-cf-arrow--next {
+  right: clamp(12px, 3vw, 44px);
+}
+
+/* Indicator Dots */
+.msj-cf-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.msj-cf-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(34, 22, 25, 0.18);
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.msj-cf-dot--active {
+  width: 28px;
+  background: linear-gradient(90deg, #8a152d, #c99a2e);
+}
+
+/* Responsive Tweaks */
+@media (max-width: 1024px) {
+  .msj-cf-slot--left-1 {
+    transform: translate3d(-66%, 4%, -100px) rotateY(8deg) scale(0.82);
+  }
+  .msj-cf-slot--right-1 {
+    transform: translate3d(66%, 4%, -100px) rotateY(-8deg) scale(0.82);
+  }
+  .msj-cf-slot--left-2,
+  .msj-cf-slot--right-2 {
+    opacity: 0.38;
+  }
+}
+
+@media (max-width: 640px) {
+  .msj-cf-track {
+    height: 255px;
+  }
+  .msj-cf-slot--left-1 {
+    transform: translate3d(-56%, 5%, -90px) rotateY(8deg) scale(0.78);
+    opacity: 0.7;
+  }
+  .msj-cf-slot--right-1 {
+    transform: translate3d(56%, 5%, -90px) rotateY(-8deg) scale(0.78);
+    opacity: 0.7;
+  }
+  .msj-cf-slot--left-2,
+  .msj-cf-slot--right-2 {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .msj-cf-arrow {
+    width: 38px;
+    height: 38px;
+    top: 32%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .msj-cf-slot,
+  .msj-cf-img,
+  .msj-cf-arrow {
+    transition: none;
+  }
+}

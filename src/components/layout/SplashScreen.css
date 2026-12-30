@@ -1,0 +1,256 @@
+/* ==========================================================================
+   Maa Satti Jewels — 2-Second Luxury Logo Splash Preloader
+   ========================================================================== */
+
+.msj-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: radial-gradient(
+    circle at 50% 46%,
+    #fffdf9 0%,
+    #fcf4e6 42%,
+    #f1dfbe 78%,
+    #e5cb9f 100%
+  );
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0.6s ease;
+  will-change: opacity, transform;
+}
+
+.msj-splash--exit {
+  opacity: 0;
+  transform: scale(1.045);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Warm golden radial pulse behind logo */
+.msj-splash__aura {
+  position: absolute;
+  width: min(76vw, 560px);
+  height: min(76vw, 560px);
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    rgba(224, 174, 10, 0.22) 0%,
+    rgba(201, 154, 46, 0.08) 45%,
+    transparent 72%
+  );
+  animation: msj-splash-aura 2s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+/* Delicate inset gold hairline frame */
+.msj-splash__frame {
+  position: absolute;
+  inset: clamp(14px, 2.6vw, 28px);
+  border: 1px solid rgba(156, 116, 27, 0.24);
+  pointer-events: none;
+  animation: msj-splash-fade 0.8s ease both;
+}
+
+.msj-splash__frame::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 1px solid rgba(138, 21, 45, 0.12);
+}
+
+.msj-splash__center {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 24px;
+}
+
+/* Emblem + rotating luxury halo rings */
+.msj-splash__emblem-wrap {
+  position: relative;
+  width: clamp(150px, 24vw, 200px);
+  height: clamp(150px, 24vw, 200px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+}
+
+.msj-splash__ring-outer {
+  position: absolute;
+  inset: -12px;
+  border-radius: 9999px;
+  border: 1px dashed rgba(156, 116, 27, 0.45);
+  animation: msj-splash-spin 16s linear infinite;
+}
+
+.msj-splash__ring-inner {
+  position: absolute;
+  inset: -3px;
+  border-radius: 9999px;
+  border: 1.5px solid transparent;
+  border-top-color: rgba(138, 21, 45, 0.55);
+  border-bottom-color: rgba(201, 154, 46, 0.65);
+  animation: msj-splash-spin-rev 2.6s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+
+.msj-splash__logo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 28px rgba(138, 92, 18, 0.22));
+  animation: msj-splash-emblem-in 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.msj-splash__title {
+  margin: 0;
+  font-family: var(--font-serif, "Cormorant Garamond", Georgia, serif);
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #4b2b30;
+  line-height: 1.1;
+  animation: msj-splash-rise 0.75s 0.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.msj-splash__divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 10px;
+  animation: msj-splash-fade 0.7s 0.38s ease both;
+}
+
+.msj-splash__line {
+  width: 54px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #b88a24, transparent);
+}
+
+.msj-splash__diamond {
+  width: 7px;
+  height: 7px;
+  background: #8a152d;
+  transform: rotate(45deg);
+  box-shadow: 0 0 0 2.5px rgba(224, 174, 10, 0.38);
+}
+
+.msj-splash__subtitle {
+  margin: 10px 0 0;
+  font-family: var(--font-body, "DM Sans", sans-serif);
+  font-size: clamp(0.65rem, 1.6vw, 0.78rem);
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: #7c5918;
+  animation: msj-splash-rise 0.75s 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.msj-splash__progress {
+  margin-top: 26px;
+  width: 180px;
+  height: 2px;
+  border-radius: 999px;
+  background: rgba(138, 21, 45, 0.14);
+  overflow: hidden;
+  animation: msj-splash-fade 0.5s 0.15s ease both;
+}
+
+.msj-splash__progress-bar {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #8a152d 0%, #c99a2e 55%, #e0ae0a 100%);
+  border-radius: 999px;
+  animation: msj-splash-fill 1.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes msj-splash-emblem-in {
+  0% {
+    opacity: 0;
+    transform: perspective(900px) scale(0.76) rotateY(-14deg);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(900px) scale(1) rotateY(0deg);
+  }
+}
+
+@keyframes msj-splash-rise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes msj-splash-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes msj-splash-aura {
+  from {
+    transform: scale(0.92);
+    opacity: 0.7;
+  }
+  to {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+}
+
+@keyframes msj-splash-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes msj-splash-spin-rev {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes msj-splash-fill {
+  0% {
+    width: 0%;
+  }
+  100% {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .msj-splash__ring-outer,
+  .msj-splash__ring-inner,
+  .msj-splash__aura,
+  .msj-splash__logo {
+    animation: none;
+  }
+  .msj-splash__progress-bar {
+    width: 100%;
+    animation: none;
+  }
+}
