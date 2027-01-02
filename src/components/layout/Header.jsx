@@ -45,28 +45,28 @@ const Header = () => {
   return (
     <>
       {/* Sleek Royal Top Announcement Strip */}
-      <div className="bg-[#3d0713] text-[#f6e8ec] text-[11px] border-b border-[#c99a2e]/35">
+      <div className="bg-[#f5f1eb] text-[#625852] text-[11px] border-b border-[#e9e2d9]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3 overflow-hidden whitespace-nowrap">
-            <span className="inline-flex items-center gap-1.5 text-[#f3dc98] font-semibold tracking-[0.14em] uppercase">
+            <span className="inline-flex items-center gap-1.5 text-[#70404b] font-semibold tracking-[0.1em] uppercase">
               <SafetyCertificateOutlined className="text-xs" />
               Est. 2003 · Jaipur
             </span>
-            <span className="hidden sm:inline text-white/25">|</span>
-            <span className="hidden sm:inline text-[#f0dfe3] tracking-wide">
+            <span className="hidden sm:inline text-[#c8beb3]">|</span>
+            <span className="hidden sm:inline text-[#625852] tracking-wide">
               100% BIS Hallmarked &amp; IGI Certified Polki &amp; Diamonds
             </span>
-            <span className="hidden lg:inline text-white/25">|</span>
-            <span className="hidden lg:inline text-[#f3dc98] tracking-wide">
+            <span className="hidden lg:inline text-[#c8beb3]">|</span>
+            <span className="hidden lg:inline text-[#70404b] tracking-wide">
               3× Jewellery Eminence Award Winner
             </span>
           </div>
 
           <a
             href="tel:+911414517725"
-            className="shrink-0 hover:text-[#f3dc98] transition-colors flex items-center gap-1.5 text-[#f6e8ec] font-medium no-underline tracking-wide"
+            className="shrink-0 hover:text-[#70404b] transition-colors flex items-center gap-1.5 text-[#625852] font-medium no-underline tracking-wide"
           >
-            <PhoneOutlined className="text-[#f3dc98]" />
+            <PhoneOutlined className="text-[#a98a5a]" />
             <span>+91 141 451 7725</span>
           </a>
         </div>
@@ -76,8 +76,8 @@ const Header = () => {
       <header
         className={`sticky top-0 z-40 transition-all duration-500 ${
           scrolled
-            ? 'bg-white/95 backdrop-blur-xl shadow-[0_10px_35px_-18px_rgba(74,9,23,0.32)] border-b border-[#e8d5d9]'
-            : 'bg-white/98 backdrop-blur-md border-b border-[#f0e4e7]'
+            ? 'bg-[#fbf9f6]/95 backdrop-blur-xl shadow-[0_8px_24px_-18px_rgba(52,45,42,0.28)] border-b border-[#e9e2d9]'
+            : 'bg-[#fbf9f6]/98 backdrop-blur-md border-b border-[#eee8df]'
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -132,13 +132,13 @@ const Header = () => {
                     to={link.path}
                     className={`relative py-2 text-[12px] uppercase tracking-[0.14em] font-semibold no-underline transition-colors duration-200 ${
                       isActive
-                        ? 'text-[#8a152d]'
-                        : 'text-[#3c3033] hover:text-[#8a152d]'
+                        ? 'text-[#70404b]'
+                        : 'text-[#514944] hover:text-[#70404b]'
                     }`}
                   >
                     {link.name}
                     <span
-                      className={`absolute left-0 right-0 bottom-0 h-[2px] rounded-full bg-gradient-to-r from-[#8a152d] via-[#c99a2e] to-[#8a152d] transition-transform duration-300 origin-center ${
+                      className={`absolute left-0 right-0 bottom-0 h-px rounded-full bg-[#a98a5a] transition-transform duration-300 origin-center ${
                         isActive ? 'scale-x-100' : 'scale-x-0'
                       }`}
                     />

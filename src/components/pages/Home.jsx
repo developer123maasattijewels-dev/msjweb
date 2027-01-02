@@ -1,5 +1,6 @@
-import React, { useState, useRef } from 'react'
+import React, { useEffect, useState, useRef } from 'react'
 import { Link } from 'react-router-dom'
+import CategoryCoverflow from '../home/CategoryCoverflow'
 import {
   Carousel,
   Tabs,
@@ -35,8 +36,8 @@ import {
   CalculatorOutlined,
   MailOutlined,
   ThunderboltOutlined,
+  PlayCircleOutlined,
 } from '@ant-design/icons'
-import CategoryCoverflow from '../home/CategoryCoverflow'
 import './Home.css'
 
 // Image helper: supports local /images/* assets downloaded from maasattijewels.com and Unsplash fallback
@@ -51,7 +52,7 @@ const heroSlides = [
   {
     id: 1,
     tag: 'Maa Satti Jewels Jaipur · Est. 2003',
-    title: 'The Royal Rajputana',
+    title: 'The Royal jewellery Atelier',
     subtitle: 'Bridal Heirloom Edit',
     description:
       'Founded in 2003, Maa Satti Jewels brings Jaipur’s royal heritage to life through award-winning 14K, 18K & 22K handcrafted Polki, certified diamonds, and natural gemstones.',
@@ -97,66 +98,6 @@ const heroSlides = [
     ctaPrimary: 'Shop Daily Gold',
     ctaSecondary: 'Curated Gifts',
     specs: 'Lightweight · BIS 750 Gold · Tarnish Resistant',
-  },
-]
-
-// Curated jewelry silhouettes / categories
-const categories = [
-  {
-    id: 'chokers',
-    name: 'Royal Chokers & Haar',
-    count: '38 Designs',
-    image: '/images/cat-1.png',
-    tag: 'Bridal Icon',
-  },
-  {
-    id: 'earrings',
-    name: 'Chandbalis & Jhumkas',
-    count: '64 Designs',
-    image: '/images/cat-2.png',
-    tag: 'Bestseller',
-  },
-  {
-    id: 'kadas',
-    name: 'Jadau Kadas & Bangles',
-    count: '42 Designs',
-    image: '/images/cat-3.png',
-    tag: 'Handcrafted',
-  },
-  {
-    id: 'rings',
-    name: 'Solitaire & Statement Rings',
-    count: '55 Designs',
-    image: '/images/cat-4.png',
-    tag: 'IGI Certified',
-  },
-  {
-    id: 'mathapatti',
-    name: 'Mathapattis & Haathphool',
-    count: '24 Designs',
-    image: '/images/cat-5.png',
-    tag: 'Royal Rajputana',
-  },
-  {
-    id: 'pendants',
-    name: 'Mangalsutras & Pendants',
-    count: '49 Designs',
-    image: '/images/cat-6.png',
-    tag: 'Everyday Gold',
-  },
-  {
-    id: 'mens',
-    name: "Men's Heritage Jewels",
-    count: '18 Designs',
-    image: '/images/prod-3.jpg',
-    tag: 'Royal Brooches',
-  },
-  {
-    id: 'gemstones',
-    name: 'Uncut Emeralds & Polki',
-    count: '31 Designs',
-    image: '/images/prod-4.jpg',
-    tag: 'Rare Earth',
   },
 ]
 
@@ -365,43 +306,27 @@ const testimonials = [
   },
 ]
 
-// Instagram / Lookbook reel wall
-const instagramPosts = [
+const atelierStories = [
   {
-    id: 1,
-    photo: 'photo-1599643477877-530eb83abc8e',
-    likes: '1.8k',
-    caption: 'The Rajputana Choker in candlelit amber splendour.',
+    id: 'hands',
+    image: '/images/atelier-1.jpg',
+    video: '/videos/atelier-film-01.mp4',
+    label: 'Behind the craft',
+    title: 'The hands behind every heirloom',
   },
   {
-    id: 2,
-    photo: 'photo-1535632066927-ab7c9ab60908',
-    likes: '2.4k',
-    caption: 'Handcrafted Chandbalis waiting for royal pheras.',
+    id: 'stones',
+    image: '/images/atelier-3.jpg',
+    video: '/videos/atelier-film-02.mp4',
+    label: 'A closer look',
+    title: 'From stone to statement',
   },
   {
-    id: 3,
-    photo: 'photo-1611652022419-a9419f74343d',
-    likes: '3.1k',
-    caption: 'Gold kada detailing carved by our Johari Bazaar karigars.',
-  },
-  {
-    id: 4,
-    photo: 'photo-1605100804763-247f67b3557e',
-    likes: '4.5k',
-    caption: 'A 1.25ct Solitaire capturing the morning Jaipur light.',
-  },
-  {
-    id: 5,
-    photo: 'photo-1617038220319-276d3cfab638',
-    likes: '2.9k',
-    caption: 'Real bride Shivangi adorned in Maa Satti jewels.',
-  },
-  {
-    id: 6,
-    photo: 'photo-1515562141207-7a88fb7ce338',
-    likes: '1.5k',
-    caption: 'Subtle daily 18K luxuries, made to be treasured.',
+    id: 'setting',
+    image: '/images/atelier-5.jpg',
+    video: '/videos/atelier-film-03.mp4',
+    label: 'Made in Jaipur',
+    title: 'A legacy, shaped by hand',
   },
 ]
 
@@ -433,6 +358,7 @@ const karigariSteps = [
 ]
 
 const Home = () => {
+  const homeRef = useRef(null)
   const carouselRef = useRef(null)
 
   // Interactive state
@@ -440,6 +366,8 @@ const Home = () => {
   const [wishlistDrawerOpen, setWishlistDrawerOpen] = useState(false)
   const [selectedProduct, setSelectedProduct] = useState(null)
   const [quickViewOpen, setQuickViewOpen] = useState(false)
+  const [activeFilm, setActiveFilm] = useState(null)
+  const [filmPlaybackError, setFilmPlaybackError] = useState(false)
   const [appointmentModalOpen, setAppointmentModalOpen] = useState(false)
   const [activeHotspot, setActiveHotspot] = useState(lookbookHotspots[0])
   const [newsletterEmail, setNewsletterEmail] = useState('')
@@ -447,6 +375,42 @@ const Home = () => {
   // Live Gold Rate Calculator state
   const [calcKarat, setCalcKarat] = useState('22K')
   const [calcGrams, setCalcGrams] = useState(25)
+
+  useEffect(() => {
+    const sections = Array.from(homeRef.current?.children || []).filter(
+      (child) => child.tagName === 'SECTION'
+    )
+    const scrollSections = sections.slice(1)
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      scrollSections.forEach((section) => section.classList.add('is-visible'))
+      return undefined
+    }
+
+    if (!('IntersectionObserver' in window)) {
+      scrollSections.forEach((section) => section.classList.add('is-visible'))
+      return undefined
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible')
+            observer.unobserve(entry.target)
+          }
+        })
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -6% 0px' }
+    )
+
+    scrollSections.forEach((section) => {
+      section.classList.add('msj-scroll-reveal')
+      observer.observe(section)
+    })
+
+    return () => observer.disconnect()
+  }, [])
 
   // Bullion rates per gram
   const bullionRates = {
@@ -706,25 +670,17 @@ const Home = () => {
   }
 
   return (
-    <div className="msj-joy-home">
-      {/* 1. JOYALUKKAS-STYLE TOP UTILITY / LIVE GOLD RATE TICKER BAR */}
-      <div className="bg-[#8a152d] text-white border-b border-[#c99a2e]/50">
+    <div className="msj-joy-home" ref={homeRef}>
+      {/* 1. ATELIER UTILITY BAR */}
+      <div className="bg-[#70404b] text-white border-b border-[#a98a5a]/45">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2 text-[11px] sm:text-xs">
           <div className="flex flex-wrap items-center gap-3 sm:gap-5">
-            <span className="inline-flex items-center gap-1.5 font-semibold text-[#f3dc98] uppercase tracking-wider">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#e0ae0a] animate-pulse" />
-              Today&apos;s Gold Rate
-            </span>
-            <span>
-              24K: <strong className="text-[#f3dc98]">₹7,425/g</strong>
+            <span className="font-semibold text-[#f3e7d2] uppercase tracking-[0.12em]">
+              Maa Satti Jewels
             </span>
             <span className="hidden sm:inline text-white/35">|</span>
-            <span>
-              22K: <strong className="text-[#f3dc98]">₹6,806/g</strong>
-            </span>
-            <span className="hidden md:inline text-white/35">|</span>
-            <span className="hidden md:inline">
-              18K: <strong className="text-[#f3dc98]">₹5,568/g</strong>
+            <span className="hidden sm:inline text-white/85">
+              Handcrafted in Jaipur · Personal appointments available
             </span>
           </div>
 
@@ -732,7 +688,7 @@ const Home = () => {
             <button
               type="button"
               onClick={() => setWishlistDrawerOpen(true)}
-              className="inline-flex items-center gap-1.5 text-white/90 hover:text-[#f3dc98] transition-colors font-medium"
+              className="inline-flex items-center gap-1.5 text-white/90 hover:text-[#f3e7d2] transition-colors font-medium"
             >
               <HeartOutlined />
               <span>Wishlist ({wishlist.length})</span>
@@ -740,7 +696,7 @@ const Home = () => {
             <button
               type="button"
               onClick={() => setAppointmentModalOpen(true)}
-              className="inline-flex items-center gap-1.5 text-[#f3dc98] hover:text-white transition-colors font-semibold"
+              className="inline-flex items-center gap-1.5 text-[#f3e7d2] hover:text-white transition-colors font-semibold"
             >
               <CalendarOutlined />
               <span className="hidden sm:inline">Private Appointment</span>
@@ -851,58 +807,7 @@ const Home = () => {
         </button>
       </section>
 
-      {/* 2B. 3D COVERFLOW "SHOP BY CATEGORIES" SLIDER (Obsidian Showcase Stage) */}
       <CategoryCoverflow />
-
-      {/* 3. SHOP BY CATEGORY — CIRCULAR VISUAL GRID (SIGNATURE JOYALUKKAS STYLE) */}
-      <section className="py-16 lg:py-20 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-12">
-            <p className="text-[11px] uppercase tracking-[0.24em] text-[#8a152d] font-bold mb-1.5">
-              Curated Silhouettes
-            </p>
-            <h2 className="font-serif text-3xl sm:text-4xl lg:text-[42px] text-[#222222] font-semibold tracking-tight">
-              Discover Your <em className="text-[#8a152d] font-normal">Kind of Beautiful</em>
-            </h2>
-            <div className="msj-ornament-divider">
-              <span className="msj-ornament-diamond" />
-            </div>
-            <p className="text-sm text-[#666666] mt-3.5">
-              From imperial bridal haar to delicate solitaire rings, explore our
-              timeless categories sculpted in pure gold and radiant gems.
-            </p>
-          </div>
-
-          <div className="msj-3d-stage grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-x-5 gap-y-8 lg:gap-x-8 lg:gap-y-10">
-            {categories.map((cat) => (
-              <Link
-                key={cat.id}
-                to="/products"
-                className="msj-cat-circle-card group flex flex-col items-center text-center no-underline"
-              >
-                <div className="msj-cat-ring w-36 h-36 sm:w-40 sm:h-40 lg:w-44 lg:h-44 relative">
-                  <div className="w-full h-full rounded-full overflow-hidden bg-[#fcf5f6]">
-                    <img
-                      src={imageUrl(cat.image, 500)}
-                      alt={cat.name}
-                      loading="lazy"
-                      className="category-img w-full h-full object-cover"
-                    />
-                  </div>
-                  <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 whitespace-nowrap px-2.5 py-0.5 rounded-full bg-[#8a152d] text-[#f9e7a7] text-[9px] font-bold uppercase tracking-wider shadow-sm">
-                    {cat.tag}
-                  </span>
-                </div>
-
-                <h3 className="font-serif text-lg sm:text-xl text-[#222222] group-hover:text-[#8a152d] transition-colors font-semibold mt-4 leading-snug">
-                  {cat.name}
-                </h3>
-                <p className="text-xs text-[#777777] mt-0.5">{cat.count}</p>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* 4. PROMISE & ASSURANCE STRIP (JOYALUKKAS TRUST BAR) */}
       <section className="py-10 bg-[#fcf6f7] border-y border-[#efe1e4]">
@@ -1512,51 +1417,70 @@ const Home = () => {
         </div>
       </section>
 
-      {/* 11. INSTAGRAM & COMMUNITY LOOKBOOK WALL */}
-      <section className="py-12 lg:py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-          <div>
-            <p className="text-[11px] uppercase tracking-[0.22em] text-[#8a152d] font-bold mb-1">
-              Social Salon
-            </p>
-            <h2 className="font-serif text-3xl sm:text-4xl text-[#222222] font-semibold">
-              #MaaSattiJewels on Instagram
-            </h2>
-          </div>
-          <a
-            href="https://www.instagram.com/maasattijewels/"
-            target="_blank"
-            rel="noreferrer"
-            className="text-xs uppercase tracking-wider text-[#8a152d] hover:text-[#660d20] font-bold no-underline flex items-center gap-1.5"
-          >
-            Follow @maasattijewels <ArrowRightOutlined />
-          </a>
-        </div>
-
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
-          {instagramPosts.map((post) => (
+      {/* 11. ATELIER FILMS */}
+      <section className="msj-film-section py-16 lg:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mb-9 flex flex-col justify-between gap-5 md:mb-12 md:flex-row md:items-end">
+            <div className="max-w-2xl">
+              <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.24em] text-[#d3b88a]">
+                The Maa Satti Films
+              </p>
+              <h2 className="font-serif text-4xl font-medium leading-tight text-white sm:text-5xl">
+                A closer look at <em className="text-[#d3b88a]">the making.</em>
+              </h2>
+              <p className="mt-3 max-w-xl text-sm leading-7 text-white/65">
+                Meet the hands, stones and traditions behind every creation.
+              </p>
+            </div>
             <a
-              key={post.id}
               href="https://www.instagram.com/maasattijewels/"
               target="_blank"
               rel="noreferrer"
-              className="relative aspect-square rounded-xl overflow-hidden group bg-[#f6ecef] no-underline shadow-sm"
+              className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-white no-underline transition-colors hover:text-[#d3b88a]"
             >
-              <img
-                src={imageUrl(post.photo, 400)}
-                alt={post.caption}
-                loading="lazy"
-                className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-              />
-              <div className="absolute inset-0 bg-[#660d20]/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center p-3 text-white text-center">
-                <HeartFilled className="text-lg text-[#f3dc98] mb-1" />
-                <span className="text-xs font-bold">{post.likes}</span>
-                <span className="text-[10px] line-clamp-2 mt-1 text-[#fcecf0]">
-                  {post.caption}
-                </span>
-              </div>
+              Explore our stories <ArrowRightOutlined />
             </a>
-          ))}
+          </div>
+
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {atelierStories.map((story, index) => (
+              <button
+                key={story.id}
+                type="button"
+                onClick={() => {
+                  setFilmPlaybackError(false)
+                  setActiveFilm(story)
+                }}
+                aria-label={`Play film: ${story.title}`}
+                className={`msj-film-card group relative isolate aspect-[4/5] overflow-hidden bg-[#2b2523] p-0 text-left ${
+                  index === 1 ? 'lg:translate-y-10' : ''
+                }`}
+              >
+                <img
+                  src={story.image}
+                  alt=""
+                  loading="lazy"
+                  className="msj-film-image absolute inset-0 h-full w-full object-cover"
+                />
+                <div className="msj-film-scrim absolute inset-0" />
+                <span className="absolute left-5 top-5 text-[9px] font-semibold uppercase tracking-[0.18em] text-white/80">
+                  {story.label}
+                </span>
+                <span className="msj-film-play absolute left-1/2 top-1/2 grid size-14 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-white/60 bg-white/10 text-white backdrop-blur-md transition">
+                  <PlayCircleOutlined className="text-2xl" />
+                </span>
+                <span className="sr-only">Play film</span>
+                <span className="absolute inset-x-5 bottom-5">
+                  <span className="mb-2 block text-[9px] font-medium uppercase tracking-[0.16em] text-[#e2c99e]">
+                    Play the film
+                  </span>
+                  <span className="block font-serif text-2xl leading-tight text-white sm:text-3xl">
+                    {story.title}
+                  </span>
+                </span>
+              </button>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -1629,6 +1553,49 @@ const Home = () => {
       {/* =========================================================================
           MODALS & DRAWERS (ANT DESIGN)
           ========================================================================= */}
+
+      <Modal
+        open={Boolean(activeFilm)}
+        onCancel={() => {
+          setActiveFilm(null)
+          setFilmPlaybackError(false)
+        }}
+        footer={null}
+        centered
+        width={900}
+        destroyOnHidden
+        styles={{
+          content: {
+            padding: '12px',
+            backgroundColor: '#171412',
+            borderRadius: '8px',
+            border: '1px solid rgba(211, 184, 138, 0.35)',
+          },
+        }}
+      >
+        {activeFilm && (
+          <div className="space-y-3">
+            <video
+              key={activeFilm.id}
+              controls
+              autoPlay
+              playsInline
+              preload="metadata"
+              poster={activeFilm.image}
+              onError={() => setFilmPlaybackError(true)}
+              className="aspect-video w-full bg-black object-contain"
+            >
+              <source src={activeFilm.video} type="video/mp4" />
+            </video>
+            <h2 className="px-2 font-serif text-2xl text-white">{activeFilm.title}</h2>
+            {filmPlaybackError && (
+              <p role="alert" className="px-2 text-sm text-[#f3c7b9]">
+                Video not found. Add the clip at <code>{activeFilm.video}</code> to enable playback.
+              </p>
+            )}
+          </div>
+        )}
+      </Modal>
 
       {/* A. PRODUCT QUICK VIEW MODAL */}
       <Modal

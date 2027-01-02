@@ -19,29 +19,29 @@ import SplashScreen from './components/layout/SplashScreen'
 
 const luxuryTheme = {
   token: {
-    colorPrimary: '#8a152d',
-    colorInfo: '#8a152d',
-    colorSuccess: '#2f7d52',
-    colorWarning: '#c99a2e',
-    colorError: '#b83b3b',
-    colorTextBase: '#222222',
-    colorBgBase: '#ffffff',
-    borderRadius: 8,
+    colorPrimary: '#70404b',
+    colorInfo: '#70404b',
+    colorSuccess: '#52715d',
+    colorWarning: '#a98a5a',
+    colorError: '#a34b4b',
+    colorTextBase: '#342d2a',
+    colorBgBase: '#fbf9f6',
+    borderRadius: 6,
     fontFamily: '"DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
   },
   components: {
     Button: {
-      colorPrimary: '#8a152d',
-      colorPrimaryHover: '#660d20',
-      colorPrimaryActive: '#4e0918',
+      colorPrimary: '#70404b',
+      colorPrimaryHover: '#5e3540',
+      colorPrimaryActive: '#4f2d36',
       borderRadius: 999,
       controlHeight: 44,
       fontFamily: '"DM Sans", sans-serif',
     },
     Tabs: {
-      itemSelectedColor: '#8a152d',
-      inkBarColor: '#8a152d',
-      itemHoverColor: '#660d20',
+      itemSelectedColor: '#70404b',
+      inkBarColor: '#a98a5a',
+      itemHoverColor: '#5e3540',
       titleFontSize: 14,
       horizontalMargin: '0 0 24px 0',
     },
@@ -74,7 +74,7 @@ const App = () => {
     <ConfigProvider theme={luxuryTheme}>
       {showSplash && <SplashScreen onFinish={handleSplashFinish} />}
       <BrowserRouter>
-        <div className="flex min-h-screen flex-col bg-white text-[#222222]">
+        <div className="flex min-h-screen flex-col bg-[#fbf9f6] text-[#342d2a]">
           <Header />
           <main className="flex-1">
             <Routes>

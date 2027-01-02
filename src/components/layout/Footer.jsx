@@ -2,7 +2,7 @@ const copyrightYear = new Date().getFullYear()
 
 const Footer = () => {
     return (
-        <footer className='border-t border-[#eee9e1] bg-white px-[var(--page-gutter)] pt-14 pb-5 text-[#6f675e] max-[680px]:pt-10'>
+        <footer className='border-t border-[#e9e2d9] bg-[#fbf9f6] px-[var(--page-gutter)] pt-14 pb-5 text-[#746b66] max-[680px]:pt-10'>
             <div className='mx-auto grid w-full max-w-[1120px] grid-cols-[1.25fr_0.8fr_1.35fr_0.9fr] gap-x-12 gap-y-10 max-[900px]:grid-cols-2 max-[680px]:gap-x-8 max-[420px]:grid-cols-1'>
                 <section className='max-[900px]:col-span-full max-[420px]:col-span-1' aria-label='Maa Satti Jewels'>
                     <a className='mb-5 inline-flex items-center gap-3 no-underline' href='/' aria-label='Maa Satti Jewels home'>
