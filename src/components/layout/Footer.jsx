@@ -25,11 +25,12 @@ const Footer = () => {
                     <h2 className='mb-5 font-sans text-[11px] font-bold uppercase tracking-[0.17em] text-[#292720]'>Explore</h2>
                     <ul className='m-0 grid list-none gap-3 p-0'>
                         <li><a className='text-sm text-inherit no-underline transition-colors hover:text-[#927447]' href='/'>Home</a></li>
-                        <li><a className='text-sm text-inherit no-underline transition-colors hover:text-[#927447]' href='/about'>About us</a></li>
-                        <li><a className='text-sm text-inherit no-underline transition-colors hover:text-[#927447]' href='/gallery'>Gallery</a></li>
+                        <li><a className='text-sm text-inherit no-underline transition-colors hover:text-[#927447]' href='/our-achievements'>Our Achievements</a></li>
                         <li><a className='text-sm text-inherit no-underline transition-colors hover:text-[#927447]' href='/our-team'>Our team</a></li>
-                        {/* <li><a className='text-sm text-inherit no-underline transition-colors hover:text-[#927447]' href='/terms-policy'>Terms &amp; conditions</a></li>
-                        <li><a className='text-sm text-inherit no-underline transition-colors hover:text-[#927447]' href='/privacy-policy'>Privacy policy</a></li> */}
+                        <li><a className='text-sm text-inherit no-underline transition-colors hover:text-[#927447]' href='/about'>About us</a></li>
+                        <li><a className='text-sm text-inherit no-underline transition-colors hover:text-[#927447]' href='/events'>Events</a></li>
+                        <li><a className='text-sm text-inherit no-underline transition-colors hover:text-[#927447]' href='/gallery'>Gallery</a></li>
+                        <li><a className='text-sm text-inherit no-underline transition-colors hover:text-[#927447]' href='/contact'>Contact us</a></li>
                     </ul>
                 </nav>
 
@@ -69,9 +70,10 @@ const Footer = () => {
 
             <div className='mx-auto mt-12 flex w-full max-w-[1120px] items-center justify-between gap-4 border-t border-[#eee9e1] pt-5 text-xs max-[600px]:mt-9 max-[600px]:flex-col max-[600px]:items-start'>
                 <p>© {copyrightYear} Maa Satti Jewels Private Limited. All rights reserved.</p>
-                <div className='flex items-center gap-4'>
-                    <a className='text-inherit no-underline transition-colors hover:text-[#927447]' href='/terms-policy'>Terms &amp; conditions</a>
+                <div className='flex flex-wrap items-center gap-x-4 gap-y-2'>
+                    <a className='text-inherit no-underline transition-colors hover:text-[#927447]' href='/cookie-policy'>Cookie policy</a>
                     <a className='text-inherit no-underline transition-colors hover:text-[#927447]' href='/privacy-policy'>Privacy policy</a>
+                    <a className='text-inherit no-underline transition-colors hover:text-[#927447]' href='/terms-policy'>Terms of service</a>
                 </div>
             </div>
         </footer>

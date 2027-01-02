@@ -1,9 +1,10 @@
 import React, { useState, useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { Drawer, Modal, Input, Tooltip } from 'antd'
+import { Drawer, Modal, Input, Tooltip, Dropdown } from 'antd'
 import {
   SearchOutlined,
   MenuOutlined,
+  DownOutlined,
   CalendarOutlined,
   PhoneOutlined,
   ArrowRightOutlined,
@@ -36,11 +37,24 @@ const Header = () => {
   const navLinks = [
     { name: 'Home', path: '/' },
     { name: 'Collections', path: '/products' },
-    { name: 'About MSJ', path: '/about' },
-    { name: 'Gallery', path: '/gallery' },
-    { name: 'Our Team', path: '/our-team' },
     { name: 'Contact', path: '/contact' },
   ]
+  const storyLinks = [
+    { name: 'About MSJ', path: '/about' },
+    { name: 'Our Achievements', path: '/our-achievements' },
+    { name: 'Events', path: '/events' },
+    { name: 'Gallery', path: '/gallery' },
+    { name: 'Our Team', path: '/our-team' },
+  ]
+  const storyMenuItems = storyLinks.map((link) => ({
+    key: link.path,
+    label: (
+      <Link to={link.path} className="block py-1 text-[#514944] no-underline hover:text-[#70404b]">
+        {link.name}
+      </Link>
+    ),
+  }))
+  const isStoryActive = storyLinks.some((link) => location.pathname === link.path)
 
   return (
     <>
@@ -74,17 +88,15 @@ const Header = () => {
 
       {/* Main Executive Luxury Header */}
       <header
-        className={`sticky top-0 z-40 transition-all duration-500 ${
-          scrolled
+        className={`sticky top-0 z-40 transition-all duration-500 ${scrolled
             ? 'bg-[#fbf9f6]/95 backdrop-blur-xl shadow-[0_8px_24px_-18px_rgba(52,45,42,0.28)] border-b border-[#e9e2d9]'
             : 'bg-[#fbf9f6]/98 backdrop-blur-md border-b border-[#eee8df]'
-        }`}
+          }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div
-            className={`flex items-center justify-between gap-4 transition-all duration-300 ${
-              scrolled ? 'h-16 sm:h-[70px]' : 'h-[72px] sm:h-20'
-            }`}
+            className={`flex items-center justify-between gap-4 transition-all duration-300 ${scrolled ? 'h-16 sm:h-[70px]' : 'h-[72px] sm:h-20'
+              }`}
           >
             {/* Left: Mobile Trigger + Brand Identity */}
             <div className="flex items-center gap-3 shrink-0">
@@ -110,10 +122,10 @@ const Header = () => {
                 </div>
                 <div className="leading-none">
                   <span className="block font-display text-lg sm:text-xl font-semibold tracking-[0.06em] text-[#221619] group-hover:text-[#8a152d] transition-colors">
-                    MAA SATTI
+                    MAA SATTI JEWELS
                   </span>
                   <span className="block text-[9px] sm:text-[10px] font-semibold uppercase tracking-[0.32em] text-[#9c741b] mt-1">
-                    Jewels · Jaipur
+                    Jaipur
                   </span>
                 </div>
               </Link>
@@ -124,27 +136,60 @@ const Header = () => {
               aria-label="Primary navigation"
               className="hidden lg:flex items-center gap-7 xl:gap-8"
             >
-              {navLinks.map((link) => {
+              {navLinks.slice(0, 2).map((link) => {
                 const isActive = location.pathname === link.path
                 return (
                   <Link
                     key={link.name}
                     to={link.path}
-                    className={`relative py-2 text-[12px] uppercase tracking-[0.14em] font-semibold no-underline transition-colors duration-200 ${
-                      isActive
+                    className={`relative py-2 text-[12px] uppercase tracking-[0.14em] font-semibold no-underline transition-colors duration-200 ${isActive
                         ? 'text-[#70404b]'
                         : 'text-[#514944] hover:text-[#70404b]'
-                    }`}
+                      }`}
                   >
                     {link.name}
                     <span
-                      className={`absolute left-0 right-0 bottom-0 h-px rounded-full bg-[#a98a5a] transition-transform duration-300 origin-center ${
-                        isActive ? 'scale-x-100' : 'scale-x-0'
-                      }`}
+                      className={`absolute left-0 right-0 bottom-0 h-px rounded-full bg-[#a98a5a] transition-transform duration-300 origin-center ${isActive ? 'scale-x-100' : 'scale-x-0'
+                        }`}
                     />
                   </Link>
                 )
               })}
+              <Dropdown
+                menu={{ items: storyMenuItems }}
+                trigger={['hover', 'click']}
+                placement="bottom"
+              >
+                <button
+                  type="button"
+                  className={`relative inline-flex items-center gap-2 py-2 text-[12px] uppercase tracking-[0.14em] font-semibold transition-colors duration-200 ${isStoryActive ? 'text-[#70404b]' : 'text-[#514944] hover:text-[#70404b]'
+                    }`}
+                  aria-haspopup="menu"
+                >
+                  Our Story
+                  <DownOutlined className="text-[9px]" />
+                  <span
+                    className={`absolute left-0 right-0 bottom-0 h-px rounded-full bg-[#a98a5a] transition-transform duration-300 origin-center ${isStoryActive ? 'scale-x-100' : 'scale-x-0'
+                      }`}
+                  />
+                </button>
+              </Dropdown>
+              {navLinks.slice(2).map((link) => (
+                <Link
+                  key={link.name}
+                  to={link.path}
+                  className={`relative py-2 text-[12px] uppercase tracking-[0.14em] font-semibold no-underline transition-colors duration-200 ${location.pathname === link.path
+                      ? 'text-[#70404b]'
+                      : 'text-[#514944] hover:text-[#70404b]'
+                    }`}
+                >
+                  {link.name}
+                  <span
+                    className={`absolute left-0 right-0 bottom-0 h-px rounded-full bg-[#a98a5a] transition-transform duration-300 origin-center ${location.pathname === link.path ? 'scale-x-100' : 'scale-x-0'
+                      }`}
+                  />
+                </Link>
+              ))}
             </nav>
 
             {/* Right: Search, Account & Refined CTA */}
@@ -287,16 +332,37 @@ const Header = () => {
                   key={link.name}
                   to={link.path}
                   onClick={() => setMobileMenuOpen(false)}
-                  className={`text-sm uppercase tracking-[0.14em] font-semibold transition-colors no-underline py-3 border-b border-[#f3eaec] flex items-center justify-between ${
-                    location.pathname === link.path
+                  className={`text-sm uppercase tracking-[0.14em] font-semibold transition-colors no-underline py-3 border-b border-[#f3eaec] flex items-center justify-between ${location.pathname === link.path
                       ? 'text-[#8a152d]'
                       : 'text-[#32282a] hover:text-[#8a152d]'
-                  }`}
+                    }`}
                 >
                   <span>{link.name}</span>
                   <ArrowRightOutlined className="text-xs text-[#c99a2e]" />
                 </Link>
               ))}
+            </div>
+
+            <div className="border-b border-[#f3eaec] pb-2">
+              <p className="py-2 text-[10px] font-bold uppercase tracking-[0.18em] text-[#9c8260]">
+                Our Story
+              </p>
+              <div className="flex flex-col pl-3">
+                {storyLinks.map((link) => (
+                  <Link
+                    key={link.path}
+                    to={link.path}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className={`flex items-center justify-between border-b border-[#f3eaec] py-3 text-sm font-medium no-underline transition-colors ${location.pathname === link.path
+                        ? 'text-[#70404b]'
+                        : 'text-[#514944] hover:text-[#70404b]'
+                      }`}
+                  >
+                    {link.name}
+                    <ArrowRightOutlined className="text-xs text-[#a98a5a]" />
+                  </Link>
+                ))}
+              </div>
             </div>
 
             <div className="pt-2 space-y-3">

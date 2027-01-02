@@ -1,0 +1,155 @@
+.achievement-eyebrow,
+.achievement-heading {
+  animation: achievement-intro 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.achievement-heading {
+  animation-delay: 80ms;
+}
+
+.achievement-reveal {
+  opacity: 0;
+  transform: translate3d(0, 30px, 0) scale(0.99);
+  transition:
+    opacity 650ms ease,
+    transform 650ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 500ms ease,
+    border-color 500ms ease;
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.achievement-reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.achievement-card {
+  overflow: hidden;
+  border: 1px solid #e6dac7;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 10px 28px rgba(67, 48, 34, 0.07);
+}
+
+.achievement-card:hover {
+  transform: translate3d(0, -6px, 0);
+  border-color: #c9ae78;
+  box-shadow: 0 20px 42px rgba(67, 48, 34, 0.15);
+}
+
+.achievement-card-image {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #eee8df;
+}
+
+.achievement-card-image::after {
+  position: absolute;
+  inset: auto 0 0;
+  height: 24%;
+  background: linear-gradient(transparent, rgba(28, 20, 16, 0.24));
+  content: '';
+  pointer-events: none;
+}
+
+.achievement-card-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.achievement-card:hover .achievement-card-image img {
+  transform: scale(1.045);
+}
+
+.achievement-card-badge {
+  position: absolute;
+  z-index: 1;
+  bottom: 16px;
+  left: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid rgba(201, 174, 120, 0.72);
+  border-radius: 999px;
+  background: rgba(255, 253, 248, 0.96);
+  padding: 8px 13px;
+  color: #70404b;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.achievement-card-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 22px 24px 25px;
+}
+
+.achievement-card-eyebrow {
+  margin: 0;
+  color: #a98a5a;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.achievement-card-title {
+  margin: 8px 0 0;
+  color: #342d2a;
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: clamp(20px, 2vw, 25px);
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.achievement-card-rule {
+  width: 42px;
+  height: 1px;
+  margin: 15px 0 12px;
+  background: #b39156;
+}
+
+.achievement-card-description {
+  margin: 0;
+  color: #746b66;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+@keyframes achievement-intro {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .achievement-eyebrow,
+  .achievement-heading,
+  .achievement-reveal,
+  .achievement-card-image img {
+    animation: none;
+    transition: none;
+  }
+
+  .achievement-reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  .achievement-card:hover {
+    transform: none;
+  }
+}
